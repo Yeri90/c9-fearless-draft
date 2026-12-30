@@ -1,0 +1,166 @@
+/**
+ * C9 FEARLESS — 100% Synthetic Bo5 Scrim Simulation Pack & Pro Meta Database
+ * LICENSE GUARD: Contains ZERO proprietary GRID or Riot match records.
+ */
+(function () {
+  window.FEARLESS_DRAFT_ORDER = [
+    [1, "blue", "ban"], [2, "red", "ban"], [3, "blue", "ban"], [4, "red", "ban"], [5, "blue", "ban"], [6, "red", "ban"],
+    [7, "blue", "pick"], [8, "red", "pick"], [9, "red", "pick"], [10, "blue", "pick"], [11, "blue", "pick"], [12, "red", "pick"],
+    [13, "red", "ban"], [14, "blue", "ban"], [15, "red", "ban"], [16, "blue", "ban"],
+    [17, "red", "pick"], [18, "blue", "pick"], [19, "blue", "pick"], [20, "red", "pick"],
+  ];
+
+  window.CHAMPION_META_DB = {
+    "K'Sante":   { role: "TOP", dmg: "AD", engage: 8, frontline: 10, scaling: 8, prio: 6 },
+    "Rumble":    { role: "TOP", dmg: "AP", engage: 6, frontline: 5,  scaling: 7, prio: 9 },
+    "Renekton":  { role: "TOP", dmg: "AD", engage: 7, frontline: 7,  scaling: 4, prio: 9 },
+    "Ambessa":   { role: "TOP", dmg: "AD", engage: 8, frontline: 7,  scaling: 8, prio: 7 },
+    "Camille":   { role: "TOP", dmg: "AD", engage: 9, frontline: 6,  scaling: 9, prio: 6 },
+    "Jax":       { role: "TOP", dmg: "AD", engage: 7, frontline: 7,  scaling: 9, prio: 6 },
+    "Gnar":      { role: "TOP", dmg: "AD", engage: 8, frontline: 7,  scaling: 7, prio: 7 },
+    "Ornn":      { role: "TOP", dmg: "AP", engage: 9, frontline: 10, scaling: 10,prio: 5 },
+    "Olaf":      { role: "TOP", dmg: "AD", engage: 6, frontline: 8,  scaling: 6, prio: 8 },
+    "Aurora":    { role: "TOP", dmg: "AP", engage: 7, frontline: 4,  scaling: 8, prio: 8 },
+    "Jayce":     { role: "TOP", dmg: "AD", engage: 3, frontline: 3,  scaling: 7, prio: 9 },
+
+    "Vi":        { role: "JNG", dmg: "AD", engage: 10,frontline: 7,  scaling: 6, prio: 7 },
+    "Skarner":   { role: "JNG", dmg: "AP", engage: 9, frontline: 10, scaling: 8, prio: 7 },
+    "Wukong":    { role: "JNG", dmg: "AD", engage: 9, frontline: 7,  scaling: 7, prio: 7 },
+    "Lee Sin":   { role: "JNG", dmg: "AD", engage: 8, frontline: 6,  scaling: 5, prio: 9 },
+    "Xin Zhao":  { role: "JNG", dmg: "AD", engage: 7, frontline: 7,  scaling: 5, prio: 9 },
+    "Nocturne":  { role: "JNG", dmg: "AD", engage: 9, frontline: 6,  scaling: 6, prio: 7 },
+    "Sejuani":   { role: "JNG", dmg: "AP", engage: 9, frontline: 9,  scaling: 7, prio: 6 },
+    "Maokai":    { role: "JNG", dmg: "AP", engage: 9, frontline: 9,  scaling: 8, prio: 5 },
+    "Pantheon":  { role: "JNG", dmg: "AD", engage: 8, frontline: 6,  scaling: 5, prio: 9 },
+    "Naafiri":   { role: "JNG", dmg: "AD", engage: 7, frontline: 4,  scaling: 7, prio: 7 },
+    "Qiyana":    { role: "JNG", dmg: "AD", engage: 8, frontline: 4,  scaling: 7, prio: 7 },
+
+    "Ahri":      { role: "MID", dmg: "AP", engage: 7, frontline: 3,  scaling: 7, prio: 8 },
+    "Azir":      { role: "MID", dmg: "AP", engage: 8, frontline: 4,  scaling: 10,prio: 7 },
+    "Orianna":   { role: "MID", dmg: "AP", engage: 7, frontline: 3,  scaling: 9, prio: 8 },
+    "Syndra":    { role: "MID", dmg: "AP", engage: 6, frontline: 2,  scaling: 8, prio: 9 },
+    "Viktor":    { role: "MID", dmg: "AP", engage: 4, frontline: 3,  scaling: 10,prio: 7 },
+    "Sylas":     { role: "MID", dmg: "AP", engage: 7, frontline: 6,  scaling: 8, prio: 6 },
+    "Yone":      { role: "MID", dmg: "AD", engage: 8, frontline: 5,  scaling: 10,prio: 6 },
+    "Galio":     { role: "MID", dmg: "AP", engage: 8, frontline: 8,  scaling: 7, prio: 7 },
+    "Ryze":      { role: "MID", dmg: "AP", engage: 6, frontline: 5,  scaling: 9, prio: 8 },
+    "Lissandra": { role: "MID", dmg: "AP", engage: 9, frontline: 5,  scaling: 7, prio: 7 },
+    "Cassiopeia":{ role: "MID", dmg: "AP", engage: 5, frontline: 4,  scaling: 9, prio: 8 },
+
+    "Ezreal":    { role: "BOT", dmg: "AD", engage: 2, frontline: 3,  scaling: 8, prio: 7 },
+    "Kai'Sa":    { role: "BOT", dmg: "MIX",engage: 6, frontline: 3,  scaling: 9, prio: 6 },
+    "Jhin":      { role: "BOT", dmg: "AD", engage: 6, frontline: 2,  scaling: 7, prio: 8 },
+    "Ashe":      { role: "BOT", dmg: "AD", engage: 8, frontline: 2,  scaling: 7, prio: 9 },
+    "Varus":     { role: "BOT", dmg: "MIX",engage: 7, frontline: 2,  scaling: 7, prio: 9 },
+    "Lucian":    { role: "BOT", dmg: "AD", engage: 3, frontline: 3,  scaling: 6, prio: 9 },
+    "Caitlyn":   { role: "BOT", dmg: "AD", engage: 3, frontline: 2,  scaling: 8, prio: 10 },
+    "Ziggs":     { role: "BOT", dmg: "AP", engage: 3, frontline: 2,  scaling: 8, prio: 9 },
+    "Sivir":     { role: "BOT", dmg: "AD", engage: 6, frontline: 2,  scaling: 9, prio: 7 },
+    "Kalista":   { role: "BOT", dmg: "AD", engage: 7, frontline: 3,  scaling: 5, prio: 10 },
+    "Yunara":    { role: "BOT", dmg: "AD", engage: 4, frontline: 3,  scaling: 9, prio: 7 },
+
+    "Rakan":     { role: "SUP", dmg: "AP", engage: 10,frontline: 6,  scaling: 8, prio: 6 },
+    "Nautilus":  { role: "SUP", dmg: "AP", engage: 10,frontline: 8,  scaling: 6, prio: 7 },
+    "Alistar":   { role: "SUP", dmg: "AP", engage: 9, frontline: 9,  scaling: 7, prio: 5 },
+    "Rell":      { role: "SUP", dmg: "AP", engage: 10,frontline: 8,  scaling: 7, prio: 6 },
+    "Leona":     { role: "SUP", dmg: "AP", engage: 10,frontline: 9,  scaling: 6, prio: 6 },
+    "Braum":     { role: "SUP", dmg: "AP", engage: 5, frontline: 9,  scaling: 8, prio: 5 },
+    "Lulu":      { role: "SUP", dmg: "AP", engage: 2, frontline: 2,  scaling: 9, prio: 7 },
+    "Karma":     { role: "SUP", dmg: "AP", engage: 4, frontline: 2,  scaling: 6, prio: 10 },
+    "Neeko":     { role: "SUP", dmg: "AP", engage: 9, frontline: 4,  scaling: 7, prio: 9 },
+    "Bard":      { role: "SUP", dmg: "AP", engage: 8, frontline: 5,  scaling: 8, prio: 7 },
+    "Seraphine": { role: "SUP", dmg: "AP", engage: 7, frontline: 2,  scaling: 9, prio: 7 },
+  };
+
+  window.SYNTHETIC_LOL_BO5 = {
+    series_id: "SIM-C9KIA-BO5-01",
+    is_synthetic: true,
+    meta: {
+      series_id: "SIM-C9KIA-BO5-01",
+      event: "Synthetic Fearless Bo5 Scrim Simulation (0 Proprietary Bytes)",
+      teams: "Cloud9 Kia (Sim) vs Titan Esports (Sim)",
+    },
+    c9_team: "Cloud9 Kia (Sim)",
+    opp_team: "Titan Esports (Sim)",
+    completed_games: [
+      {
+        game_number: 1,
+        winner: "Cloud9 Kia (Sim)",
+        c9_side: "blue",
+        c9_picks: ["Rumble", "Vi", "Ahri", "Jhin", "Rakan"],
+        opp_picks: ["K'Sante", "Wukong", "Viktor", "Lucian", "Nautilus"],
+        bans: ["Kalista", "Azir", "Skarner", "Aurora", "Caitlyn", "Neeko", "Braum", "Lulu", "Sylas", "Yone"],
+      },
+      {
+        game_number: 2,
+        winner: "Titan Esports (Sim)",
+        c9_side: "red",
+        c9_picks: ["Jax", "Xin Zhao", "Syndra", "Ezreal", "Karma"],
+        opp_picks: ["Camille", "Lee Sin", "Galio", "Ziggs", "Alistar"],
+        bans: ["Kalista", "Skarner", "Ornn", "Varus", "Azir", "Cassiopeia", "Rell", "Leona", "Nocturne", "Bard"],
+      },
+      {
+        game_number: 3,
+        winner: "Cloud9 Kia (Sim)",
+        c9_side: "blue",
+        c9_picks: ["Renekton", "Naafiri", "Ryze", "Varus", "Neeko"],
+        opp_picks: ["Ambessa", "Qiyana", "Orianna", "Sivir", "Seraphine"],
+        bans: ["Skarner", "Kalista", "Azir", "Ornn", "Ashe", "Caitlyn", "Braum", "Rell", "Lulu", "Sylas"],
+      },
+      {
+        game_number: 4,
+        winner: "Titan Esports (Sim)",
+        c9_side: "red",
+        c9_picks: ["Olaf", "Skarner", "Aurora", "Caitlyn", "Bard"],
+        opp_picks: ["Gnar", "Pantheon", "Lissandra", "Ashe", "Lulu"],
+        bans: ["Kalista", "Kai'Sa", "Ornn", "Azir", "Sejuani", "Maokai", "Rell", "Leona", "Sylas", "Yone"],
+      },
+    ],
+    team_macro_profiles: {
+      "Cloud9 Kia (Sim)": {
+        top_scuttle: 11, bot_scuttle: 16, top_scuttle_pct: 40.7,
+        voidgrubs: 14, dragons: 11, heralds: 2, barons: 3,
+        plates: { TOP: 9, MID: 11, BOT: 21 },
+      },
+      "Titan Esports (Sim)": {
+        top_scuttle: 18, bot_scuttle: 8, top_scuttle_pct: 69.2,
+        voidgrubs: 10, dragons: 9, heralds: 2, barons: 2,
+        plates: { TOP: 14, MID: 24, BOT: 8 },
+      },
+    },
+    macro_events: [
+      { kind: "scuttle_top", team: "Titan Esports (Sim)", nx: 0.33, ny: 0.63, label: "3:32 Opp Top Scuttle (69% Habit)" },
+      { kind: "scuttle_bot", team: "Cloud9 Kia (Sim)", nx: 0.67, ny: 0.36, label: "3:34 C9 Bot Scuttle (59% Habit)" },
+      { kind: "voidgrub", team: "Cloud9 Kia (Sim)", nx: 0.31, ny: 0.68, label: "6:10 Voidgrub Stack (C9 14 vs 10)" },
+      { kind: "dragon", team: "Cloud9 Kia (Sim)", nx: 0.68, ny: 0.31, label: "5:45 First Drake Control" },
+      { kind: "first_blood", team: "Cloud9 Kia (Sim)", nx: 0.79, ny: 0.21, label: "3:55 Bot Dive First Blood" },
+      { kind: "first_blood", team: "Titan Esports (Sim)", nx: 0.49, ny: 0.51, label: "4:15 Mid Roam Pick" },
+      { kind: "kill", team: "Cloud9 Kia (Sim)", nx: 0.64, ny: 0.34, label: "Dragon River Skirmish Win" },
+      { kind: "kill", team: "Titan Esports (Sim)", nx: 0.22, ny: 0.77, label: "Top Herald Crash Trade" },
+      { kind: "baron", team: "Cloud9 Kia (Sim)", nx: 0.32, ny: 0.69, label: "22:40 C9 Nashor Turn" },
+    ],
+    coach_playbooks: [
+      {
+        badge: "GAME 5 SILVER SCRAPES PINCH ALERT",
+        team: "Titan Esports (Sim)",
+        title: "40 Champions Fearless-Locked! Bot ADC Pool Pinched to Kai'Sa & Kalista (n=2 left)",
+        evidence: "Across Games 1–4, 8 ADCs (Jhin, Lucian, Ezreal, Ziggs, Varus, Sivir, Caitlyn, Ashe) were already played and permanently locked out under Fearless rules.",
+        how_to_win: "Game 5 Draft Checkmate: Ban Kalista on R1/B1 and first-pick Kai'Sa + Rell/Nautilus engage! Opponent is forced onto off-meta tier-3 bot lane.",
+      },
+      {
+        badge: "OPPONENT EARLY-MACRO TELL",
+        team: "Titan Esports (Sim)",
+        title: "Titan Esports paths Bot-to-Top for 3:30 Top Scuttle (69.2%) & funnels MID Plates (24x)",
+        evidence: "18/26 early scuttles taken on Top River; Support un-tethers at 3:15 to secure Mid wave crash and funnel 24 turret plates into Mid carry.",
+        how_to_win: "How to Win Early Macro: Ward Raptor ramp @ 2:55, cross-map dive Bot turret plates while enemy Jungler shows Top Scuttle, and hover Mid at 5:30 pre-Voidgrubs.",
+      },
+      {
+        badge: "C9 KIA SELF-SCOUT AUDIT",
+        team: "Cloud9 Kia (Sim)",
+        title: "Cloud9 Kia funnels 51% of Turret Plates into BOT Lane (21/41 plates)",
+        evidence: "Strong 59.3% Bot Scuttle & 11-Drake conversion, but predictable Level-3 Bot pathing invites enemy Top-side vertical invade in Game 2 & Game 4 losses.",
+        how_to_win: "C9 Variation Protocol: Start Raptors -> Wolves -> Gromp reverse clear on Sejuani/Maokai in Game 5 to protect Top Ornn scaling while keeping Dragon stacking tempo.",
+      },
+    ],
+  };
+})();
