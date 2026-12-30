@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C9 FEARLESS — League of Legends Bo5 Fearless Draft &amp; Macro Scouting War-Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a14;
+      --panel: #0b1424;
+      --card: #101d34;
+      --c9: #00aeef;
+      --emerald: #10b981;
+      --crimson: #f43f5e;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e3152;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 22% 0%, #092142 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px; background: rgba(7, 14, 26, 0.92);
+      border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #00aeef, #38bdf8);
+      color: #021322; font-weight: 900; font-family: 'JetBrains Mono', monospace;
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; }
+    .brand .sub { font-size: 0.75rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .pill {
+      padding: 6px 11px; border-radius: 99px; font-size: 0.73rem; font-weight: 700;
+      font-family: 'JetBrains Mono', monospace; background: rgba(0, 174, 239, 0.15);
+      color: #7dd3fc; border: 1px solid rgba(0, 174, 239, 0.4);
+    }
+    button, a.btn {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 13px; background: var(--card); color: var(--text);
+      font-weight: 700; font-size: 0.8rem; text-decoration: none;
+    }
+    button.primary { background: var(--c9); color: #021322; border-color: #38bdf8; }
+    button.primary:hover { background: #38bdf8; }
+
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 18px 22px 36px; }
+    .ribbon {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin-bottom: 14px;
+    }
+    .g-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .g-tab.active { background: var(--c9); color: #021322; border-color: #38bdf8; }
+    .drop-zst {
+      border: 1.5px dashed var(--c9); border-radius: 8px; padding: 7px 13px;
+      font-size: 0.76rem; color: #bae6fd; cursor: pointer; background: rgba(0, 174, 239, 0.08);
+    }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 15px; }
+    @media (max-width: 900px) { .kpi-strip { grid-template-columns: 1fr 1fr; } }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 12px 15px; }
+    .kpi span { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi strong { display: block; font-size: 1.32rem; font-family: 'JetBrains Mono', monospace; margin-top: 3px; }
+
+    .draft-arena { display: grid; grid-template-columns: 270px 1fr 270px; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 1120px) { .draft-arena { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 14px; }
+    .panel h3 { margin: 0 0 10px; font-size: 0.92rem; letter-spacing: 0.02em; }
+
+    .draft-slot {
+      background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+      padding: 10px 12px; margin-bottom: 8px; border-left: 4px solid #334155;
+    }
+    .draft-slot.c9-slot.filled { border-left-color: var(--c9); background: rgba(0, 174, 239, 0.11); }
+    .draft-slot.opp-slot.filled { border-left-color: var(--crimson); background: rgba(244, 63, 94, 0.1); }
+    .slot-meta { font-size: 0.71rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+    .ban-strip, .vault-strip { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .ban-chip {
+      padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(244, 63, 94, 0.18); color: #fda4af; font-family: 'JetBrains Mono', monospace;
+    }
+    .locked-chip {
+      padding: 3px 8px; border-radius: 6px; font-size: 0.7rem;
+      background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .champ-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 7px; max-height: 295px; overflow-y: auto; padding-right: 4px; margin-top: 10px;
+    }
+    .champ-tile {
+      text-align: left; padding: 7px 9px; border-radius: 8px;
+      background: #0e1a30; border: 1px solid #21385e;
+    }
+    .champ-tile:hover:not([disabled]) { border-color: var(--c9); background: #142848; }
+    .champ-tile.fearless-out { opacity: 0.38; border-color: #78350f; background: #17110b; cursor: not-allowed; }
+    .champ-tile.used-out { opacity: 0.3; cursor: not-allowed; }
+    .c-name { display: block; font-size: 0.8rem; font-weight: 800; }
+    .c-sub { display: block; font-size: 0.66rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .role-btn.active { background: var(--c9); color: #021322; }
+
+    .macro-split { display: grid; grid-template-columns: 1.05fr 1fr 1.25fr; gap: 14px; }
+    @media (max-width: 1120px) { .macro-split { grid-template-columns: 1fr; } }
+    .scarce-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .scarce-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px; text-align: center; }
+    .scarce-box.pinched { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+    .scarce-box span { display: block; font-size: 0.65rem; color: var(--muted); }
+    .scarce-box strong { font-size: 0.84rem; font-family: 'JetBrains Mono', monospace; color: #fde68a; }
+
+    .rec-card {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 7px; cursor: pointer;
+    }
+    .rec-card:hover { border-color: var(--emerald); }
+    .role-tag { font-size: 0.69rem; color: #7dd3fc; font-family: 'JetBrains Mono', monospace; }
+    .rec-why { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .pick-mini-btn { padding: 5px 9px; font-size: 0.72rem; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: #10b981; }
+
+    .rift-box { height: 345px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    canvas#riftCanvas { width: 100%; height: 100%; display: block; }
+
+    .pb-card {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 11px 13px; margin-bottom: 9px;
+    }
+    .pb-card.c9-pb { border-left-color: var(--c9); }
+    .pb-badge { font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #7dd3fc; }
+    .pb-card h4 { margin: 4px 0 5px; font-size: 0.88rem; }
+    .pb-card p { margin: 0 0 7px; font-size: 0.77rem; color: #cbd5e1; }
+    .pb-win { background: #07101f; border-radius: 7px; padding: 8px 10px; font-size: 0.76rem; color: #bae6fd; }
+    .muted { color: var(--muted); font-size: 0.76rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest">C9</div>
+      <div>
+        <h1>C9 FEARLESS // League of Legends Bo5 Fearless Draft &amp; Macro Scouting War-Room</h1>
+        <div class="sub">Sky's The Limit 2026 (Category 2: LoL Coaching &amp; Fearless Draft) · JetBrains PyCharm &amp; Junie CLI</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;">
+      <span id="sourcePill" class="pill">LOADING WAR-ROOM...</span>
+      <button class="primary" id="btnExportBinder">⬇ Export Stage Walkout Binder (.MD)</button>
+      <a class="btn" href="https://github.com/Yeri90/c9-fearless-draft" target="_blank" rel="noopener">GitHub &amp; AI Showcase</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="ribbon">
+      <div id="gameTabs" class="g-tabs"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="primary" id="btnAutoStep">⚡ Auto-Pick Optimal Step</button>
+        <button id="btnResetDraft">↺ Clear Current Game Picks</button>
+        <div id="lolDropZone" class="drop-zst">📂 Drop Official LoL `events_*_grid.jsonl.zst` (0-Upload RAM)</div>
+        <input id="lolZstInput" type="file" accept=".zst,.jsonl" style="display:none" />
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi"><span>Predicted C9 Draft Winrate</span><strong id="kpiWinProb">50.0%</strong></div>
+      <div class="kpi"><span>Fearless Pool Depletion</span><strong id="kpiLockedCnt" style="color:#fcd34d">40 Locked</strong></div>
+      <div class="kpi"><span>C9 Damage Profile</span><strong id="kpiDmgSplit" style="color:#7dd3fc">0 AP / 0 AD</strong></div>
+      <div class="kpi"><span>Active Tournament Clock</span><strong id="kpiTurnStatus" style="color:#6ee7b7">#1 BLUE BAN</strong></div>
+    </section>
+
+    <section class="draft-arena">
+      <div class="panel">
+        <h3 id="c9NameHdr" style="color:#38bdf8">Cloud9 Kia (BLUE)</h3>
+        <div id="c9PickList"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3>Interactive Fearless Champion Pool (55 Pro Meta Picks)</h3>
+          <div style="display:flex;gap:5px;">
+            <button class="role-btn active" data-role="ALL">ALL</button>
+            <button class="role-btn" data-role="TOP">TOP</button>
+            <button class="role-btn" data-role="JNG">JNG</button>
+            <button class="role-btn" data-role="MID">MID</button>
+            <button class="role-btn" data-role="BOT">BOT</button>
+            <button class="role-btn" data-role="SUP">SUP</button>
+          </div>
+        </div>
+        <div style="font-size:0.73rem;color:var(--muted);margin-top:4px;">Active Game Bans:</div>
+        <div id="banStrip" class="ban-strip"></div>
+        <div style="font-size:0.73rem;color:#fcd34d;">Permanently Fearless-Locked from Prior Games in Bo5:</div>
+        <div id="fearlessVault" class="vault-strip"></div>
+        <div id="champGrid" class="champ-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="oppNameHdr" style="color:#fda4af">Opponent (RED)</h3>
+        <div id="oppPickList"></div>
+      </div>
+    </section>
+
+    <section class="macro-split">
+      <div class="panel">
+        <h3>Role-Pinch Scarcity &amp; Optimal C9 Counter-Picks</h3>
+        <div id="scarcityBar" class="scarce-grid"></div>
+        <div id="recList"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Summoner's Rift 3:30 Scuttle &amp; Early Objective Map</h3>
+        <div class="rift-box"><canvas id="riftCanvas"></canvas></div>
+      </div>
+
+      <div class="panel">
+        <h3>Data-Backed "How to Win" Macro &amp; Draft Prescriptions</h3>
+        <div id="macroCards"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js"></script>
+  <script src="./synthetic_bo5_pack.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
