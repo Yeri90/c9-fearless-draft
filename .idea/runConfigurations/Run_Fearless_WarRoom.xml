@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Run Fearless Local STL_DATA_DIR War-Room" type="PythonConfigurationType" factoryName="Python">
+    <module name="c9-fearless-draft" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/backend/fearless_engine.py" />
+    <option name="PARAMETERS" value="--serve --port 8770" />
+    <method v="2" />
+  </configuration>
+</component>
